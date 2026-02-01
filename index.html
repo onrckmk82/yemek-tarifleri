@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pi Mutfak - Türk Yemekleri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #e67e22; --dark: #2c3e50; --light: #ecf0f1; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: var(--light); color: var(--dark); }
+        header { background: white; padding: 2rem; text-align: center; border-bottom: 5px solid var(--primary); }
+        h1 { font-family: 'Playfair Display', serif; color: var(--primary); margin: 0; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .recipe-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; }
+        .recipe-card:hover { transform: translateY(-5px); }
+        .recipe-card h3 { color: var(--primary); margin-top: 0; }
+        footer { text-align: center; padding: 2rem; color: #7f8c8d; font-size: 0.9rem; }
+        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto; }
+        .modal-content { background: white; max-width: 700px; margin: 5% auto; padding: 2rem; border-radius: 15px; position: relative; }
+        .close { position: absolute; right: 1.5rem; top: 1rem; font-size: 2rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header><h1>Pi Mutfak</h1><p>Geleneksel Türk Lezzetleri</p></header>
+    <div class="container" id="recipe-list"></div>
+    <div id="modal"><div class="modal-content"><span class="close" onclick="closeModal()">&times;</span><div id="recipe-detail"></div></div></div>
+    <footer>&copy; 2026 Pi Mutfak - onrckmk82</footer>
+    <script>
+        const recipes = [
+            { name: "İskender Kebap", ingredients: "Döner eti, pide, tereyağı, domates sosu, yoğurt", instructions: "Pideleri doğrayıp tabağa dizin. Üzerine eti ekleyin. Sos ve kızgın tereyağını gezdirip yoğurtla servis edin." },
+            { name: "Karnıyarık", ingredients: "Patlıcan, kıyma, soğan, biber, sarımsak, salça", instructions: "Patlıcanları kızartın. Ortalarını açıp hazırladığınız kıymalı harcı doldurun. Fırında pişirin." },
+            { name: "Kayseri Mantısı", ingredients: "Hamur, kıyma, soğan, yoğurt, sarımsak, pul biber", instructions: "Hamuru açıp küçük karelere bölün. Kıymalı harç koyup kapatın. Haşlayıp sarımsaklı yoğurtla servis edin." },
+            { name: "Mercimek Köftesi", ingredients: "Kırmızı mercimek, ince bulgur, soğan, salça, maydanoz", instructions: "Mercimeği haşlayın, bulguru ekleyip demlendirin. Kavrulmuş soğan ve yeşilliklerle yoğurup şekil verin." },
+            { name: "Hünkar Beğendi", ingredients: "Kuzu eti, patlıcan, beşamel sos, kaşar peyniri", instructions: "Közlenmiş patlıcanı beşamel sosla ezin. Üzerine sotelediğiniz yumuşak kuzu etlerini ekleyin." },
+            { name: "İçli Köfte", ingredients: "Dış harç için bulgur, iç harç için kıyma ve ceviz", instructions: "İç harcı kavurup dondurun. Bulgurlu harcı açıp içini doldurun ve haşlayarak veya kızartarak servis edin." },
+            { name: "Lahmacun", ingredients: "İnce hamur, kıyma, domates, biber, maydanoz, baharat", instructions: "Hazırladığınız kıymalı harcı incecik açılmış hamurun üzerine yayın. Taş fırında veya tavada pişirin." },
+            { name: "Yaprak Sarma", ingredients: "Asma yaprağı, pirinç, soğan, kuş üzümü, baharat", instructions: "Harcı hazırlayıp yapraklara incecik sarın. Zeytinyağı ve limonla kısık ateşte pişirin." },
+            { name: "Kuru Fasulye", ingredients: "Kuru fasulye, kuşbaşı et, soğan, salça", instructions: "Fasulyeleri önceden ıslatın. Et ve soğanla birlikte salçalı suda yumuşayana kadar pişirin." },
+            { name: "Baklava", ingredients: "Yufka, ceviz, tereyağı, şerbet", instructions: "Yufkaların arasına tereyağı ve ceviz koyarak dizin. Dilimleyip fırınlayın, sıcakken soğuk şerbeti dökün." }
+        ];
+        const list = document.getElementById('recipe-list');
+        recipes.forEach((r, i) => {
+            const card = document.createElement('div');
+            card.className = 'recipe-card';
+            card.innerHTML = '<h3>' + r.name + '</h3><p>Lezzetli bir yolculuğa hazır olun.</p>';
+            card.onclick = () => showRecipe(i);
+            list.appendChild(card);
+        });
+        function showRecipe(i) {
+            const r = recipes[i];
+            document.getElementById('recipe-detail').innerHTML = '<h2>' + r.name + '</h2><h4>Malzemeler:</h4><p>' + r.ingredients + '</p><h4>Yapılışı:</h4><p>' + r.instructions + '</p>';
+            document.getElementById('modal').style.display = 'block';
+        }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+    </script>
+</body>
+</html>
